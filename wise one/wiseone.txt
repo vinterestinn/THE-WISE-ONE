@@ -1,0 +1,481 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Wise One</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Wise One — a Solana memecoin with 100% creator funds used for buybacks." />
+
+  <style>
+    :root{
+      --bg1:#2b1d0e;
+      --bg2:#0d0904;
+      --gold:#ffb703;
+      --orange:#fb8500;
+      --card:rgba(255,255,255,0.05);
+      --border:rgba(255,255,255,0.10);
+      --text:#f6f6f6;
+      --muted:rgba(246,246,246,0.75);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;}
+    body{
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:inherit}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 18px;}
+    nav{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(10,7,3,0.55);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;
+      font-weight:900;letter-spacing:1.2px;
+    }
+    .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--orange));}
+    .links{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;}
+    .links a{
+      text-decoration:none;
+      opacity:0.85;
+      padding:8px 10px;border-radius:10px;
+      border:1px solid transparent;
+      transition:0.18s ease;
+    }
+    .links a:hover{
+      opacity:1;
+      border-color:rgba(255,255,255,0.10);
+      background:rgba(255,255,255,0.04);
+      transform:translateY(-1px);
+    }
+
+    header{
+      padding:70px 0 40px;
+      text-align:center;
+    }
+    .hero{
+      display:grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap:28px;
+      align-items:center;
+      margin-top:28px;
+    }
+    @media (max-width: 860px){
+      .hero{grid-template-columns:1fr; }
+    }
+
+    .hero h1{
+      font-size:3.2rem;
+      line-height:1.05;
+      letter-spacing:1px;
+      color:var(--gold);
+    }
+    .hero p{margin-top:14px;color:var(--muted);font-size:1.08rem;}
+    .pill-row{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.10);
+      color:rgba(246,246,246,0.90);
+      font-size:0.92rem;
+    }
+
+    .cta-row{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+    .btn{
+      display:inline-block;
+      padding:14px 22px;
+      border-radius:999px;
+      text-decoration:none;
+      font-weight:800;
+      transition:0.18s ease;
+      border:1px solid transparent;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--gold),var(--orange));
+      color:#1a0f05;
+    }
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,183,3,0.28);}
+    .btn-ghost{
+      background:rgba(255,255,255,0.06);
+      border-color:rgba(255,255,255,0.14);
+      color:rgba(246,246,246,0.95);
+    }
+    .btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,0.09);}
+
+    .hero-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:18px;
+      text-align:left;
+      box-shadow:0 25px 90px rgba(0,0,0,0.45);
+    }
+    .hero-card img{
+      width:100%;
+      border-radius:18px;
+      display:block;
+      border:1px solid rgba(255,255,255,0.10);
+    }
+    .hero-card small{
+      display:block;
+      margin-top:12px;
+      color:rgba(246,246,246,0.68);
+      font-size:0.92rem;
+    }
+
+    section{padding:70px 0;}
+    h2{
+      font-size:2.2rem;
+      color:var(--gold);
+      text-align:center;
+      margin-bottom:16px;
+    }
+    .sub{
+      text-align:center;
+      color:var(--muted);
+      max-width:820px;
+      margin:0 auto;
+    }
+
+    .grid{
+      margin-top:30px;
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap:18px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:22px;
+    }
+    .card h3{color:var(--orange);margin-bottom:10px;font-size:1.2rem;}
+    .card p{color:rgba(246,246,246,0.84);}
+
+    .token-box{
+      margin:26px auto 0;
+      max-width:920px;
+      background:rgba(0,0,0,0.35);
+      border:1px solid rgba(255,255,255,0.10);
+      border-radius:18px;
+      padding:22px;
+      overflow:hidden;
+    }
+    .token-row{
+      display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+      padding:10px 0;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+    .token-row:last-child{border-bottom:none;}
+    .k{color:rgba(246,246,246,0.70);font-weight:700;}
+    .v{color:rgba(246,246,246,0.92);font-weight:700;word-break:break-all;}
+    .copy{
+      cursor:pointer;
+      padding:8px 12px;border-radius:12px;
+      border:1px solid rgba(255,255,255,0.14);
+      background:rgba(255,255,255,0.06);
+      color:rgba(246,246,246,0.95);
+      font-weight:800;
+      transition:0.15s ease;
+    }
+    .copy:hover{background:rgba(255,255,255,0.10);transform:translateY(-1px);}
+
+    .steps{
+      margin:30px auto 0;
+      max-width:920px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+    }
+    .step{
+      display:flex;gap:14px;align-items:flex-start;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:18px;
+    }
+    .num{
+      min-width:36px;height:36px;border-radius:12px;
+      background:linear-gradient(135deg,var(--gold),var(--orange));
+      color:#1a0f05;
+      font-weight:900;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .step b{color:rgba(246,246,246,0.98);}
+    .step span{color:rgba(246,246,246,0.82);}
+
+    .buyback{
+      margin-top:30px;
+      max-width:920px;
+      margin-left:auto;margin-right:auto;
+      background:linear-gradient(135deg, rgba(255,183,3,0.10), rgba(251,133,0,0.08));
+      border:1px solid rgba(255,183,3,0.22);
+      border-radius:18px;
+      padding:22px;
+      text-align:left;
+    }
+    .buyback h3{color:var(--gold);margin-bottom:8px;}
+    .buyback ul{margin-left:18px;margin-top:10px;}
+    .buyback li{margin:8px 0;color:rgba(246,246,246,0.86);}
+
+    footer{
+      padding:46px 0;
+      text-align:center;
+      color:rgba(246,246,246,0.55);
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+    .disclaimer{
+      max-width:920px;
+      margin:16px auto 0;
+      font-size:0.9rem;
+      color:rgba(246,246,246,0.60);
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <div class="brand"><span class="dot"></span> THE WISE ONE</div>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#token">Token</a>
+        <a href="#buyback">Buyback</a>
+        <a href="#how">How to Buy</a>
+        <a href="#roadmap">Roadmap</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="wrap">
+    <div class="hero">
+      <div>
+        <h1>THE WISE ONE</h1>
+        <p>
+          A Solana memecoin built for patience, conviction, and clean execution.
+          No hype. Just watch, wait, and strike.
+        </p>
+
+        <div class="pill-row">
+          <div class="pill">⚡ Solana-native</div>
+          <div class="pill">🧠 “Watch & Wait” culture</div>
+          <div class="pill">🔥 100% creator funds → buybacks*</div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#token">Get Contract</a>
+          <a class="btn btn-ghost" href="#how">How to Buy</a>
+          <a class="btn btn-ghost" href="#" id="dexLink">DexScreener</a>
+          <a class="btn btn-ghost" href="#" id="tgLink">Telegram</a>
+        </div>
+
+        <p class="disclaimer">
+          *Buybacks depend on available creator funds and execution; nothing here is a guarantee of price or profits.
+        </p>
+      </div>
+
+      <div class="hero-card">
+        <img src="wiseone.png" alt="The Wise One artwork" />
+        <small>
+          Save your image as <b>wiseone.png</b> in the same folder as this file.
+        </small>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>What is The Wise One?</h2>
+      <p class="sub">
+        The Wise One is a community-first Solana memecoin with a simple identity:
+        stay calm, stay sharp, and let the chart do the talking.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>🔭 Eyes on the Chart</h3>
+          <p>Quiet conviction beats loud promises. The Wise One watches and acts with intent.</p>
+        </div>
+        <div class="card">
+          <h3>🧩 Built for Launch Day</h3>
+          <p>Everything you expect from a Solana launch page: contract, links, and clean flow.</p>
+        </div>
+        <div class="card">
+          <h3>🧨 Meme-First Branding</h3>
+          <p>A strong character, a simple message, and endless meme formats for community growth.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="token">
+    <div class="wrap">
+      <h2>Token Details</h2>
+      <p class="sub">Paste your real info below when you’re ready. This is the standard Solana launch layout.</p>
+
+      <div class="token-box">
+        <div class="token-row">
+          <div class="k">Name</div>
+          <div class="v">The Wise One</div>
+        </div>
+        <div class="token-row">
+          <div class="k">Ticker</div>
+          <div class="v">$WISE</div>
+        </div>
+        <div class="token-row">
+          <div class="k">Chain</div>
+          <div class="v">Solana</div>
+        </div>
+        <div class="token-row">
+          <div class="k">Total Supply</div>
+          <div class="v">1,000,000,000</div>
+        </div>
+        <div class="token-row">
+          <div class="k">Contract</div>
+          <div class="v" id="contract">PASTE_SOLANA_MINT_ADDRESS_HERE</div>
+          <button class="copy" onclick="copyContract()">Copy</button>
+        </div>
+        <div class="token-row">
+          <div class="k">Trading</div>
+          <div class="v">Raydium / Jupiter</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="buyback">
+    <div class="wrap">
+      <h2>Buyback Plan</h2>
+      <p class="sub">
+        The Wise One’s core promise is simple: <b>100% of creator funds are used to buy back</b>.
+      </p>
+
+      <div class="buyback">
+        <h3>How it works</h3>
+        <ul>
+          <li><b>100% creator funds → buybacks</b> (no creator “profit-taking” from that pool).</li>
+          <li>Buybacks are executed based on market conditions and available funds.</li>
+          <li>Buyback transactions can be posted publicly for transparency (recommended).</li>
+          <li>No guarantees: buybacks do not promise any specific outcome or price level.</li>
+        </ul>
+        <p class="disclaimer" style="margin-top:12px;">
+          Not financial advice. Buybacks are discretionary and depend on available funds, liquidity, and execution.
+        </p>
+      </div>
+
+      <div class="grid" style="margin-top:18px;">
+        <div class="card">
+          <h3>✅ Transparency</h3>
+          <p>Post buyback TXs and wallet details so anyone can verify on Solscan.</p>
+        </div>
+        <div class="card">
+          <h3>🧠 Discipline</h3>
+          <p>Creator funds are treated like a mission pool: buybacks only.</p>
+        </div>
+        <div class="card">
+          <h3>🛡️ Trust Signals</h3>
+          <p>Clear rules beat vague hype. The Wise One stays accountable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How to Buy on Solana</h2>
+      <p class="sub">Fast, standard steps for launch day. Replace links when live.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <b>Get a wallet</b><br />
+            <span>Install Phantom or Solflare. Create a wallet and secure your seed phrase.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <b>Load SOL</b><br />
+            <span>Buy SOL on an exchange or on-ramp, then send it to your wallet address.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <b>Swap on Jupiter or Raydium</b><br />
+            <span>Paste the contract, set slippage if needed, and swap SOL → $WISE.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div>
+            <b>Verify the contract</b><br />
+            <span>Always double-check the mint address and official links before swapping.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="wrap">
+      <h2>Roadmap</h2>
+      <p class="sub">Clean, realistic, memecoin-style roadmap for Solana launches.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Phase 1 — Launch</h3>
+          <p>Website • Token live • DexScreener/DEX tools • Community onboarding</p>
+        </div>
+        <div class="card">
+          <h3>Phase 2 — Momentum</h3>
+          <p>Content engine • Partnerships • Buyback transparency posts • Meme campaigns</p>
+        </div>
+        <div class="card">
+          <h3>Phase 3 — Expansion</h3>
+          <p>Listings outreach • Ecosystem experiments • Long-term brand building</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      © 2026 The Wise One — watch, wait, and strike.
+      <div class="disclaimer">
+        This site is for entertainment and community purposes only and is not financial advice.
+        Crypto is risky. Only risk what you can afford to lose.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Replace these with your real links when live
+    document.getElementById("dexLink").href = "https://dexscreener.com/solana";
+    document.getElementById("tgLink").href = "#";
+
+    function copyContract(){
+      const ca = document.getElementById("contract").textContent.trim();
+      if(!ca || ca.includes("PASTE_")){
+        alert("Paste the real Solana mint address first.");
+        return;
+      }
+      navigator.clipboard.writeText(ca).then(()=>{
+        alert("Contract copied!");
+      }).catch(()=>{
+        alert("Couldn’t copy. Manually select and copy the contract.");
+      });
+    }
+  </script>
+</body>
+</html>
+```
